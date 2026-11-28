@@ -85,7 +85,7 @@
     </div>
   </div>
   <div class="steam-content">
-    <div class="steam-tag">ACTUALIZACIÓN Menor / NOTAS DE PARCHE</div>
+    <div class="steam-tag">ACTUALIZACIÓN MAYOR / NOTAS DE PARCHE</div>
     <h3 class="steam-title">ArcLab Update 1.4.0 - Simulador Basys3 </h3>
     <div class="steam-desc">
       Hemos implementado un simulador de la FPGA de aprendisaje por excelencia, la Basys 3, ahora puedes seleccionar el .xpr de tu proyecto y ver como se comportaría una eventual implementación en la Basys3. la velocidad de respeusta de la simualción no es la mejor, y estamos trabajndo pra poder simualr la mayor cantidad de segundos reales de funcionamiento de basys, esperamos en proximas actualizacione spoder mejorar el rendimiento c:.
