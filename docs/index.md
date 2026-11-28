@@ -18,12 +18,12 @@ hide:
   </h1>
 
   <p style="max-width: 700px; margin: 0 auto 25px auto; font-size: 1.15em; color: #b0bec5; line-height: 1.7;">
-    Una herramienta para diseñar circuitos digitales, máquinas de estado
+    Una herramienta para diseñar y simular circuitos digitales, máquinas de estado
     y lógica RTL desde una única interfaz.
   </p>
 
   <p style="color: #00e5ff; font-size: 1em; letter-spacing: 1px;">
-    V 1.3.4 &nbsp;•&nbsp; Alpha Release
+    V 1.4.0 &nbsp;•&nbsp; Alpha Release
   </p>
 
   <div style="margin-top: 30px;">

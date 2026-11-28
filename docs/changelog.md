@@ -71,6 +71,30 @@
   border-top: 1px solid #3d4a5d;
   margin-bottom: 15px;
 }
+
+</style>
+<div class="date-header">28 DE NOVIEMBRE</div>
+<div class="date-divider"></div>
+
+<a href="#v20261" style="text-decoration: none;">
+<div class="steam-card">
+  <div class="steam-img-container">
+    <!-- Aquí pondrás una imagen real luego, por ahora es un placeholder con gradiente -->
+    <div style="width:100%; height:100%; min-height:160px; background:linear-gradient(45deg, #0f2027, #203a43, #2c5364); display:flex; align-items:center; justify-content:center;">
+       <span style="color:#00e5ff; font-size:50px;">🔧</span>
+    </div>
+  </div>
+  <div class="steam-content">
+    <div class="steam-tag">ACTUALIZACIÓN Menor / NOTAS DE PARCHE</div>
+    <h3 class="steam-title">ArcLab Update 1.4.0 - Simulador Basys3 </h3>
+    <div class="steam-desc">
+      Hemos implementado un simulador de la FPGA de aprendisaje por excelencia, la Basys 3, ahora puedes seleccionar el .xpr de tu proyecto y ver como se comportaría una eventual implementación en la Basys3. la velocidad de respeusta de la simualción no es la mejor, y estamos trabajndo pra poder simualr la mayor cantidad de segundos reales de funcionamiento de basys, esperamos en proximas actualizacione spoder mejorar el rendimiento c:.
+    </div>
+    
+  </div>
+</div>
+</a>
+
 </style>
 <div class="date-header">15 DE SEPTIEMBRE</div>
 <div class="date-divider"></div>
@@ -93,6 +117,7 @@
   </div>
 </div>
 </a>
+
 </style>
 <div class="date-header">21 DE AGOSTO</div>
 <div class="date-divider"></div>
