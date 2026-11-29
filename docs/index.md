@@ -23,7 +23,7 @@ hide:
   </p>
 
   <p style="color: #00e5ff; font-size: 1em; letter-spacing: 1px;">
-    V 1.4.0 &nbsp;•&nbsp; Alpha Release
+    V 1.4.1 &nbsp;•&nbsp; Alpha Release
   </p>
 
   <div style="margin-top: 30px;">
@@ -426,7 +426,7 @@ hide:
     font-size: 0.85em;
     margin-top: 20px;
   ">
-    V 1.3.3 • Alpha Release
+    V 1.4.1 • Alpha Release
   </p>
 
 </div>

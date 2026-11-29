@@ -73,6 +73,26 @@
 }
 
 </style>
+<div class="date-header">29 DE NOVIEMBRE</div>
+<div class="date-divider"></div>
+
+<div class="steam-card" id="v1.4.1">
+  <div class="steam-img-container">
+    <div style="width:100%; height:100%; min-height:160px; background:linear-gradient(45deg, #0f2027, #203a43, #2c5364); display:flex; align-items:center; justify-content:center;">
+      <span style="color:#00e5ff; font-size:50px;" aria-hidden="true">🔧</span>
+    </div>
+  </div>
+  <div class="steam-content">
+    <div class="steam-tag">NOTAS DE PARCHE</div>
+    <h3 class="steam-title">ArcLab 1.4.1</h3>
+    <div class="steam-desc">
+      <p>En esta versión añadimos un generador de proyectos XPR que se pueden abrir directamente en Vivado. También incorporamos un generador de C++ que reproduce el funcionamiento del diseño del archivo seleccionado. Así, quienes manejan el lenguaje pueden modificar sus simulaciones con más facilidad.</p>
+      <p>Mejoramos la estética del programa y añadimos la selección múltiple, a petición de quienes querían mover varios elementos juntos. Además, ahora puedes elegir entre el modo claro y el modo oscuro.</p>
+      <p>Esperamos que estos cambios sean de tu agrado y hagan más cómodo el uso de ArcLab c:</p>
+    </div>
+  </div>
+</div>
+
 <div class="date-header">28 DE NOVIEMBRE</div>
 <div class="date-divider"></div>
 
