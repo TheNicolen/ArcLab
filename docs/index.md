@@ -34,7 +34,7 @@ hide:
       Descargar ArcLab
     </a>
 
-    <a href="tutoriales/entorno/"
+    <a href="tutoriales/"
        class="md-button">
       Explorar ArcLab
     </a>
@@ -44,143 +44,87 @@ hide:
 </div>
 
 
-<!-- =========================================================
-     PREVISUALIZACIÓN DEL SOFTWARE
-     ========================================================= -->
+<section aria-labelledby="simulador-basys3" style="margin: 0 auto 3.5rem;">
+  <h2 id="simulador-basys3" style="margin-bottom: 0.4rem;">Simulador interactivo Basys 3</h2>
+  <p style="margin-top: 0;">Acciona los switches y pulsadores de la placa virtual y observa los LEDs y el display de siete segmentos. El ejemplo integrado suma dos números de 4 bits con Verilator.</p>
 
-<div style="
-  max-width: 1000px;
-  margin: 0 auto 70px auto;
-  padding: 8px;
-  border: 1px solid #30343d;
-  border-radius: 10px;
-  background: #15171d;
-  box-shadow: 0 12px 35px rgba(0,0,0,0.35);
-">
+  <picture>
+    <source media="(prefers-reduced-motion: reduce)" srcset="assets/home/basys3.jpg">
+    <img src="assets/home/demo-arclab.gif"
+         width="1000" height="620"
+         alt="Demostración de ArcLab: los switches de la Basys 3 cambian la suma del display, seguida del editor, la hoja técnica, la máquina de estados y la exportación."
+         style="display: block; width: 100%; height: auto; border-radius: 10px; border: 1px solid #30343d;">
+  </picture>
+  <p><a href="assets/home/basys3.jpg">Ampliar captura del simulador</a></p>
+</section>
 
-  <img
-    src="assets/captura_referencia.png"
-    alt="Interfaz de ArcLab Studio"
-    style="
-      display: block;
-      width: 100%;
-      border-radius: 6px;
-    "
-  >
+<section aria-labelledby="galeria-arclab" style="margin: 0 auto 3.5rem;">
+  <h2 id="galeria-arclab">Del circuito a la implementación</h2>
+  <p><a href="assets/home/circuitos-de-ejemplo.arc" download>Descargar el semisumador y el control de marcha (.arc)</a></p>
+  <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr)); gap: 1rem;">
 
-</div>
+    <div style="padding: 0.8rem; border: 1px solid #30343d; border-radius: 8px; background: #20232b;">
+      <a href="assets/home/semisumador.jpg">
+        <img src="assets/home/semisumador.jpg" loading="lazy"
+             alt="Semisumador con compuertas XOR y AND y salidas de suma y acarreo"
+             style="display: block; width: 100%; border-radius: 5px;">
+      </a>
+      <h3 style="margin: 0.7rem 0 0.2rem;">Diagramas lógicos</h3>
+      <p style="margin: 0;">Construye un semisumador y sigue las señales entre sus compuertas.</p>
+    </div>
 
+    <div style="padding: 0.8rem; border: 1px solid #30343d; border-radius: 8px; background: #20232b;">
+      <a href="assets/home/fsm.jpg">
+        <img src="assets/home/fsm.jpg" loading="lazy"
+             alt="Máquina de Moore de dos estados con transiciones arrancar y detener"
+             style="display: block; width: 100%; border-radius: 5px;">
+      </a>
+      <h3 style="margin: 0.7rem 0 0.2rem;">Máquinas de estado</h3>
+      <p style="margin: 0;">Define estados y condiciones para un control de marcha.</p>
+    </div>
 
-<!-- =========================================================
-     INTRODUCCIÓN
-     ========================================================= -->
+    <div style="padding: 0.8rem; border: 1px solid #30343d; border-radius: 8px; background: #20232b;">
+      <a href="assets/home/transiciones.jpg">
+        <img src="assets/home/transiciones.jpg" loading="lazy"
+             alt="Tabla de Moore con el estado actual, la condición de entrada, el estado siguiente y la salida"
+             style="display: block; width: 100%; border-radius: 5px;">
+      </a>
+      <h3 style="margin: 0.7rem 0 0.2rem;">Tabla de transiciones</h3>
+      <p style="margin: 0;">Revisa cómo cambia de estado el control de marcha.</p>
+    </div>
 
-<div style="
-  max-width: 850px;
-  margin: 0 auto 65px auto;
-  text-align: center;
-">
+    <div style="padding: 0.8rem; border: 1px solid #30343d; border-radius: 8px; background: #20232b;">
+      <a href="assets/home/hoja-tecnica.jpg">
+        <img src="assets/home/hoja-tecnica.jpg" loading="lazy"
+             alt="Hoja técnica con el mapa de Karnaugh y la tabla de verdad de la salida SUMA"
+             style="display: block; width: 100%; border-radius: 5px;">
+      </a>
+      <h3 style="margin: 0.7rem 0 0.2rem;">Hoja técnica</h3>
+      <p style="margin: 0;">Consulta la tabla de verdad y el mapa de Karnaugh de la salida SUMA.</p>
+    </div>
 
-  <h2>Todo lo que necesitas para diseñar sistemas digitales</h2>
+    <div style="padding: 0.8rem; border: 1px solid #30343d; border-radius: 8px; background: #20232b;">
+      <a href="assets/home/systemverilog.jpg">
+        <img src="assets/home/systemverilog.jpg" loading="lazy"
+             alt="Ventana con el código SystemVerilog generado a partir del semisumador"
+             style="display: block; width: 100%; border-radius: 5px;">
+      </a>
+      <h3 style="margin: 0.7rem 0 0.2rem;">SystemVerilog</h3>
+      <p style="margin: 0;">Genera RTL desde el diseño y revisa las asignaciones de sus señales.</p>
+    </div>
 
-  <p style="
-    color: #b0bec5;
-    font-size: 1.05em;
-    line-height: 1.8;
-  ">
-    ArcLab reúne las principales herramientas utilizadas durante
-    el diseño de sistemas digitales en un único entorno visual,
-    reduciendo la necesidad de alternar entre diferentes programas.
-  </p>
-
-</div>
-
-
-<!-- =========================================================
-     CARACTERÍSTICAS PRINCIPALES
-     ========================================================= -->
-
-<h2 style="text-align: center; margin-bottom: 35px;">
-  Características principales
-</h2>
-
-<div style="
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-  justify-content: center;
-  margin-bottom: 75px;
-">
-
-  <!-- ESQUEMÁTICOS -->
-
-  <div style="
-    flex: 1 1 250px;
-    max-width: 310px;
-    padding: 25px;
-    border: 1px solid #30343d;
-    border-radius: 8px;
-    background: #20232b;
-  ">
-
-    <h3 style="margin-top: 0; color: #00e5ff;">
-      ◇ Esquemáticos
-    </h3>
-
-    <p style="color: #b0bec5; line-height: 1.7;">
-      Diseña circuitos utilizando compuertas lógicas, módulos
-      y registros mediante una interfaz visual e intuitiva.
-    </p>
+    <div style="padding: 0.8rem; border: 1px solid #30343d; border-radius: 8px; background: #20232b;">
+      <a href="assets/home/xpr.jpg">
+        <img src="assets/home/xpr.jpg" loading="lazy"
+             alt="Diálogo Generar XPR con asignación de pines y lista de archivos SystemVerilog"
+             style="display: block; width: 100%; border-radius: 5px;">
+      </a>
+      <h3 style="margin: 0.7rem 0 0.2rem;">Generar XPR</h3>
+      <p style="margin: 0;">Elige los archivos del proyecto y asigna sus puertos a pines de la placa.</p>
+    </div>
 
   </div>
-
-
-  <!-- FSM -->
-
-  <div style="
-    flex: 1 1 250px;
-    max-width: 310px;
-    padding: 25px;
-    border: 1px solid #30343d;
-    border-radius: 8px;
-    background: #20232b;
-  ">
-
-    <h3 style="margin-top: 0; color: #00e5ff;">
-      ◇ Máquinas de Estado
-    </h3>
-
-    <p style="color: #b0bec5; line-height: 1.7;">
-      Construye máquinas de Moore y Mealy y visualiza sus
-      estados y transiciones en tiempo real.
-    </p>
-
-  </div>
-
-
-  <!-- SYSTEMVERILOG -->
-
-  <div style="
-    flex: 1 1 250px;
-    max-width: 310px;
-    padding: 25px;
-    border: 1px solid #30343d;
-    border-radius: 8px;
-    background: #20232b;
-  ">
-
-    <h3 style="margin-top: 0; color: #00e5ff;">
-      ◇ RTL / SystemVerilog
-    </h3>
-
-    <p style="color: #b0bec5; line-height: 1.7;">
-      Genera código SystemVerilog estructurado desde tus diseños
-      o convierte RTL en diagramas lógicos.
-    </p>
-
-  </div>
-
-</div>
+</section>
 
 
 <!-- =========================================================
