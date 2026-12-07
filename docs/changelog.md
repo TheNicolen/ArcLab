@@ -73,6 +73,26 @@
 }
 
 </style>
+
+<div class="date-header">7 DE DICIEMBRE</div>
+<div class="date-divider"></div>
+
+<div class="steam-card" id="v1.4.2">
+  <div class="steam-img-container">
+    <div style="width:100%; height:100%; min-height:160px; background:linear-gradient(45deg, #0f2027, #203a43, #2c5364); display:flex; align-items:center; justify-content:center;">
+      <span style="color:#00e5ff; font-size:50px;" aria-hidden="true">🔧</span>
+    </div>
+  </div>
+  <div class="steam-content">
+    <div class="steam-tag">NOTAS DE PARCHE</div>
+    <h3 class="steam-title">ArcLab 1.4.2</h3>
+    <div class="steam-desc">
+      <p>En esta versión añadimos la posibilidad de simular periffericos con la Basys3, entre los que se incluye un monitor conectado al puerto VGA, un teclado al puerto USB A, un DAC y ADC, Generado de ondas y osciloscopio. así tambien comenzamos con el desarrollo de un motor de simulación propio llamado Sirius, este motor ha permitido aumentar considerabelmente la velocidad de ejecución de las simulaciones, lo suficnete como para poder usar los eprifericos antes mencionados.<p>
+      <p> Continuaremos mejorando ArcLab y Sirius para aumentar la gama de placas soportadas en el simulaodor, así como tambien incluyando IP's prpietarias que puedan ser interesantes de simular, esperamos que la mejor adel simulador permita complejizar los poryectos a implementar para auqellos usuarios más avanzados c: <p>
+    </div>
+  </div>
+</div>
+
 <div class="date-header">29 DE NOVIEMBRE</div>
 <div class="date-divider"></div>
 
