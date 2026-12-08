@@ -28,6 +28,18 @@
           <a href="https://github.com/TheNicolen/ArcLab/releases/download/v1.4.2/ArcLabInstaller.exe" class="md-button" style="background-color: transparent; border: 1px solid #00e5ff; color: #00e5ff;">Descargar</a>
         </td>
       </tr>
+      <tr style="border-top: 1px solid #444;">
+        <td style="padding: 15px 12px;">
+          <a href="../assets/descargas/arclab_1.4.2_amd64.deb" download style="color: #00e5ff; text-decoration: none; font-weight: bold; font-size: 1.1em;">
+            ArcLab Studio 1.4.2 · Linux 64 bits (Debian y derivadas)
+          </a>
+        </td>
+        <td style="padding: 15px 12px; color: #e0e0e0;">DEB</td>
+        <td style="padding: 15px 12px; color: #e0e0e0;">25,6 MB</td>
+        <td style="padding: 15px 12px; text-align: right;">
+          <a href="../assets/descargas/arclab_1.4.2_amd64.deb" download class="md-button" style="background-color: transparent; border: 1px solid #00e5ff; color: #00e5ff;">Descargar</a>
+        </td>
+      </tr>
     </tbody>
   </table>
 </div>
