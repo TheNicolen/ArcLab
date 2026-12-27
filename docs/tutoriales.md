@@ -1,544 +1,145 @@
----
+# Tutorial de ArcLab
 
-## hide:
+## Índice
 
-<div align="center" style="margin-top: 40px; margin-bottom: 55px;">
+- [Simulador Basys 3](#simulador-basys-3)
+- [Instrumentos virtuales](#instrumentos-virtuales)
+- [Diagnóstico de simulación](#diagnostico-de-simulacion)
+- [Proyectos y edición](#proyectos-y-edicion)
+- [Diagramas lógicos](#diagramas-logicos)
+- [SystemVerilog y exportación](#systemverilog-y-exportacion)
+- [Máquinas de estados](#maquinas-de-estados)
+- [Diagramas de tiempo](#diagramas-de-tiempo)
+- [Álgebra booleana](#algebra-booleana)
 
-  <p style="color: #00e5ff; font-size: 0.9em; letter-spacing: 3px; margin-bottom: 10px;">
-    ARCLAB STUDIO
-  </p>
+## Simulador Basys 3
 
-  <h1 style="font-size: 3em; font-weight: bold; margin-bottom: 15px;">
-    Tutoriales
-  </h1>
+1. Ve a **Simulación → Basys 3 · Simulador** y pulsa **Abrir XPR**. Conserva el proyecto junto con su RTL, sus restricciones XDC y los archivos `.mem` que el XPR referencia. Para inicializar una memoria, incluye el archivo en las fuentes del proyecto y usa su nombre en la ruta relativa de `$readmemh`.
+2. Elige **Sirius**. Si el motor indica que falta una herramienta, revisa **Ubicación**.
+3. Pulsa **Iniciar**. Cuando termine la compilación, acciona un interruptor o pulsador. Los LED y el visualizador responden según los pines definidos en el XDC. El panel **Señales** muestra los valores durante la simulación.
+4. Usa **Pausar** y **Continuar** para inspeccionar el estado, **Detener** para cerrar la sesión y **Registro** para ver los mensajes del motor.
 
-  <p style="
-    max-width: 700px;
-    margin: 0 auto;
-    font-size: 1.1em;
-    color: #b0bec5;
-    line-height: 1.7;
-  ">
-    Aprende a utilizar ArcLab y descubre cómo diseñar,
-    analizar y transformar sistemas digitales desde una
-    única herramienta.
-  </p>
+| Motor | Disponibilidad y requisitos |
+| --- | --- |
+| **Sirius** | Motor predeterminado en Windows y disponible en Linux. Usa Yosys con Slang y GCC. El paquete `.deb` de ArcLab incluye Yosys y Slang y declara las dependencias del compilador. |
+| **Verilator** | Windows. Usa una instalación compatible de MSYS2 UCRT64 con Verilator y el compilador C++. |
+| **XSim** | Windows. Usa las herramientas de simulación de una instalación de Vivado. |
 
-</div>
+**Nexys Video** aparece como próxima incorporación. Para este flujo, abre **Basys 3 · Simulador**.
 
----
+![Placa virtual Basys 3](assets/Simulador_basys3.png)
 
-# Primeros pasos
+## Instrumentos virtuales
 
-Si es la primera vez que utilizas ArcLab, comienza aquí.
+Los instrumentos dependen del motor seleccionado y de los pines que el diseño tenga asignados. Selecciona **Sirius** para este flujo.
 
-En esta sección conocerás la interfaz del programa, aprenderás a crear un diseño y descubrirás las principales herramientas disponibles.
+| Herramienta | Cómo usarla |
+| --- | --- |
+| **Monitor VGA** | Abre el monitor y ejecuta un diseño con salidas RGB, HSYNC y VSYNC asignadas a los pines VGA de la Basys 3. El modo de captura corresponde a 640 × 480. Puedes mover la ventana a otra pantalla. |
+| **Osciloscopio** | Abre la ventana y selecciona las conexiones **CH1+** y **CH1−**. Usa una señal PMOD y una referencia de tierra para observar un nivel respecto a GND. Ajusta **Ciclos por muestra** en el simulador para cambiar el intervalo entre lecturas. |
+| **Generador** | Selecciona una entrada de interruptor asignada, introduce la frecuencia en Hz y el ciclo útil en porcentaje, y pulsa **Conectar**. Usa **Desconectar** para recuperar el control manual de esa entrada. |
+| **DAC** | Elige el conector PMOD y la resolución. Conecta el DAC virtual para interpretar los bits del conector como un nivel de salida y consulta el valor mostrado por el simulador. |
+| **Teclado** | Con un diseño que tenga asignados reloj y datos PS/2, pulsa **Teclado**. Selecciona el teclado virtual o el del PC y envía teclas con la simulación iniciada. Para el teclado del PC, da el foco a la ventana del simulador. |
 
-<div style="
-  margin: 30px 0 45px 0;
-  padding: 25px;
-  border-left: 3px solid #00e5ff;
-  background: #20232b;
-">
+## Diagnóstico de simulación
 
-<strong style="color: #00e5ff;">Ruta recomendada</strong>
+- **Falta un archivo.** Comprueba que el XPR conserve las rutas relativas a sus fuentes y que las memorias referenciadas por el RTL estén incluidas como archivos del proyecto.
+- **No aparece una señal o un instrumento está deshabilitado.** Revisa el motor y el XDC. Para VGA necesitas RGB y sincronías. Para el teclado necesitas ambos pines PS/2.
+- **El motor rechaza el RTL.** Abre **Registro** y revisa la primera celda, IP o mensaje de elaboración que reporta el fallo. Sirius en ArcLab 1.4.3 admite las operaciones de buses anchos usadas por LabEval2, incluido su multiplexor de 448 bits. La compatibilidad depende de las operaciones del diseño.
+- **El monitor permanece vacío.** Comprueba que la simulación esté en marcha y que el RTL genere sincronías para el modo VGA de 640 × 480.
 
-<br><br>
+## Proyectos y edición
 
-**Interfaz → Esquema lógico → Simulación → RTL → Exportación**
+1. En la bienvenida, pulsa **Crear Nuevo Proyecto** y ponle un nombre. Para retomar un trabajo, usa **Abrir Proyecto (.arc)**.
+2. Pulsa **+** en el explorador. Elige el tipo de archivo y su nombre. Puedes reunir diagramas lógicos, máquinas de estados, diagramas de tiempo y ejercicios de álgebra en un mismo proyecto.
+3. Selecciona un archivo en el explorador. La barra de herramientas y el área de trabajo cambian con el tipo seleccionado.
+4. Guarda una copia desde **Archivo → Guardar Proyecto Como...**.
 
-</div>
+En los lienzos de lógica y estados, arrastra las figuras para moverlas. Con **Edición → Selección múltiple** activado, arrastra con el botón izquierdo desde un espacio vacío para encerrar varias figuras. Mantén **Ctrl** o **Mayús** al trazar el recuadro para sumar figuras a la selección. Arrastra con el botón derecho sobre el fondo para desplazar la vista.
 
-## La interfaz de ArcLab
+| Acción | Atajo |
+| --- | --- |
+| Deshacer / Rehacer | Ctrl+Z / Ctrl+Y |
+| Copiar / Pegar | Ctrl+C / Ctrl+V |
+| Seleccionar todo | Ctrl+A |
+| Eliminar selección | Supr |
+| Alternar pantalla completa | F11 |
 
-ArcLab está dividido en diferentes áreas que permiten construir y analizar un diseño digital.
+En **Vista** puedes alternar el modo claro y oscuro y controlar la pantalla completa. **Ayuda** muestra información sobre ArcLab y abre el sitio de descargas.
 
-<!-- IMAGEN: captura general de la interfaz -->
+## Diagramas lógicos
 
-![Interfaz de ArcLab](images/tutoriales/interfaz.png)
+| Herramienta | Uso |
+| --- | --- |
+| **INPUT**, **OUTPUT** | Añade los puertos del diagrama y ponles nombres que indiquen su función. |
+| **AND**, **OR**, **XOR**, **NOT** | Inserta la operación lógica correspondiente. Abre la configuración de una compuerta para ajustar sus entradas o negar la salida cuando esté disponible. |
+| **VDD (1)**, **GND (0)** | Fija una señal a 1 o a 0. |
+| **NMOS**, **PMOS** | Dibuja lógica a nivel de transistor. Revisa la compatibilidad de ese diseño antes de exportarlo a otro flujo. |
+| **Registro (DFF)** | Añade un biestable y conecta la entrada de datos y el reloj a los pines correspondientes. |
+| **Submódulo** | Vincula otro diagrama lógico del proyecto y conecta sus puertos como un bloque. |
+| **Limpiar Pizarra** | Vacía el diagrama activo. |
 
-### Explorador
+Para cablear, arrastra desde un pin hasta el pin correspondiente. Haz doble clic en un componente para editarlo. Haz doble clic sobre un espacio vacío si quieres añadir una etiqueta de texto.
 
-Permite visualizar los módulos y elementos que forman parte del proyecto.
+Para reutilizar un bloque, crea primero su diagrama con entradas y salidas nombradas. En el diagrama principal pulsa **Submódulo**, selecciona el archivo, revisa los puertos y pulsa **Vincular**. Desde la configuración del bloque puedes abrir el diagrama asociado.
 
-### Barra de herramientas
+### Ejercicio de semisumador
 
-Contiene las herramientas necesarias para agregar entradas, salidas, compuertas, módulos y otras funciones.
+1. Añade dos **INPUT** llamados `A` y `B`, dos **OUTPUT** llamados `SUM` y `CARRY`, una **XOR** y una **AND**.
+2. Conecta ambas entradas a las dos compuertas. Lleva la salida de **XOR** a `SUM` y la de **AND** a `CARRY`.
+3. Pulsa **Simular en Vivo**, o entra por **Simulación → Combinacional en tiempo real**. Cambia los valores de las entradas y observa las salidas. Para `A=1, B=0` debes obtener `SUM=1, CARRY=0`. Para `A=B=1` debes obtener `SUM=0, CARRY=1`.
+4. Abre **Hoja Técnica** para consultar el análisis combinacional del diseño, incluida la tabla de verdad y, cuando corresponda, los mapas de Karnaugh. Usa **Exportar a LaTeX** para llevar el análisis a un informe o **Exportar SVG** en la barra para guardar el dibujo.
 
-### Área de diseño
+![Ejemplo de semisumador en el editor lógico](assets/home/semisumador.jpg)
 
-Es el espacio principal donde se construye y organiza el circuito.
+## SystemVerilog y exportación
 
-### Herramientas de ingeniería
+- **Ver Código Generado** abre el RTL del diagrama o de la máquina de estados. Pulsa **Copiar** para llevarlo a otro editor o **Usar en editor** para colocarlo en el panel SystemVerilog cuando esté disponible.
+- **Sintetizar RTL** toma el código del panel SystemVerilog del diagrama lógico y usa Yosys para construir una representación gráfica. Pega un módulo sintetizable, ejecuta la síntesis y revisa el resultado. Si aparece un error de OSS CAD Suite, consulta la ruta indicada en el mensaje. Guarda el diseño gráfico antes de sintetizar otro módulo en el mismo archivo.
+- **Archivo → Generar C++** exporta el diagrama lógico o la FSM activa como archivo `.cpp`. Elige dónde guardarlo y revisa las funciones generadas para integrarlas en tus pruebas.
 
-Desde esta zona es posible acceder a funciones como la generación de RTL, síntesis y otras herramientas de análisis.
+### Generar un proyecto XPR
 
----
+1. Abre **Archivo → Generar XPR**. Introduce el nombre y elige el **Archivo principal**.
+2. Comprueba la **Jerarquía** y las dependencias del diseño. Marca los archivos exportables adicionales que quieras incluir.
+3. Selecciona la **Ubicación del proyecto**. Si ArcLab solicita la herramienta, usa **Configurar Vivado** para señalar su instalación.
+4. Asigna un pin de Basys 3 a cada puerto en las tablas de entradas y salidas. Usa un pin distinto por puerto y asigna el reloj a la entrada de reloj de la placa cuando el diseño lo requiera.
+5. Pulsa **Generar XPR**. Abre el proyecto resultante en Vivado o impórtalo en el simulador de Basys 3.
 
-# 1. Esquema lógico
+![Ventana de generación de un proyecto XPR](assets/home/xpr.jpg)
 
-Aprende a construir circuitos digitales utilizando la interfaz gráfica de ArcLab.
+## Máquinas de estados
 
-Los esquemas lógicos permiten representar visualmente la estructura de un circuito mediante entradas, salidas, compuertas, módulos y conexiones.
+1. Crea un archivo de **Máquina de Estados** y elige **Moore** o **Mealy** con el selector del lienzo.
+2. Añade los estados con **Nuevo Estado**. Edita cada estado con doble clic y verifica en la tabla cuál es el inicial.
+3. Arrastra el punto de conexión del estado de origen hacia el estado de destino. Escribe la condición de entrada, por ejemplo `x && !z`. Haz doble clic en la transición para corregirla.
+4. En **Moore**, asigna la salida al estado. En **Mealy**, escribe la salida en cada transición. Puedes usar valores como `0`, `1` o `01` según el ancho de salida.
+5. Pulsa **Tabla de Transiciones** para revisar estado actual, condiciones, siguiente estado y salidas. Usa **Exportar SVG** para guardar el diagrama.
 
-## ¿Qué puedes hacer?
+Prueba con dos estados, **Espera** y **Activo**. Desde cualquiera de ellos, define que `x` lleve a **Activo** y `!x` a **Espera**. En Moore asigna 0 a **Espera** y 1 a **Activo**. En Mealy asigna 1 a las transiciones con `x` y 0 a las transiciones con `!x`. La tabla te permite comparar dónde se define la salida en cada caso.
 
-* Crear entradas y salidas.
-* Agregar compuertas lógicas.
-* Conectar componentes.
-* Utilizar módulos.
-* Organizar circuitos complejos.
-* Simular el comportamiento del diseño.
-* Exportar el esquema como imagen.
+**Ver Código Generado** abre el SystemVerilog de la FSM. Para el flujo inverso, pega una FSM con un formato RTL compatible en el editor y usa **Importar RTL**. Confirma el reemplazo si el archivo ya contiene estados y revisa la tabla resultante. **Limpiar Pizarra** vacía el archivo de estados activo.
 
-<!-- IMAGEN: esquema lógico terminado -->
+![Máquina de estados en ArcLab](assets/home/fsm.jpg)
 
-## Crear un circuito
+## Diagramas de tiempo
 
-Para comenzar un diseño, agrega las entradas y salidas necesarias para representar el circuito.
+Abre un **Diagrama de Tiempo** desde el explorador. Si el archivo ya contiene señales, edita sus nombres en las filas y dibuja con el botón derecho sobre un tick o arrástralo para editar varios intervalos. Cada columna representa un paso con nivel alto o bajo. Usa el control de la fila para eliminar una señal.
 
-<!-- IMAGEN: agregar INPUT y OUTPUT -->
+En ArcLab 1.4.3, la barra de este editor aparece vacía. Crear señales, ajustar los ticks y exportar el cronograma requieren que esos controles vuelvan a estar disponibles. Por eso, un diagrama nuevo puede abrirse sin filas que editar.
 
-### Agregar compuertas
+## Álgebra booleana
 
-ArcLab permite utilizar diferentes compuertas lógicas, entre ellas:
+Crea un archivo de **Álgebra Booleana**, escribe la expresión y pulsa **Enter** o el botón de ejecución junto al campo. Usa la sintaxis del editor:
 
-* AND
-* OR
-* XOR
-* NOT
+| Operación | Entrada |
+| --- | --- |
+| AND | `AB` |
+| OR | `A+B` |
+| XOR | `A#B` |
+| NOT | `A'` |
+| Agrupación | `A(B+C)` |
 
-<!-- IMAGEN: barra de compuertas -->
+Por ejemplo, escribe `AB + AB'` y ejecuta el resolvedor. Revisa los pasos y la ley aplicada en cada uno hasta obtener `A`. El desarrollo se puede seleccionar y copiar en pantalla. En 1.4.3, la barra de este editor no muestra el control de exportación a LaTeX.
 
-## Conectar componentes
-
-Las conexiones permiten definir el flujo de información entre los diferentes elementos del circuito.
-
-<!-- IMAGEN: conexión entre compuertas -->
-
-## Ejemplo: sumador completo
-
-Como primer ejercicio construiremos un **Full Adder**.
-
-El circuito contará con:
-
-* Entrada `A`
-* Entrada `B`
-* Entrada `Cin`
-* Salida `Sum`
-* Salida `Cout`
-
-<!-- IMAGEN: full adder -->
-
-### Resultado
-
-Al finalizar deberías obtener un circuito similar al siguiente:
-
-<!-- IMAGEN: resultado full adder -->
-
----
-
-# 2. Del esquema lógico al RTL
-
-ArcLab permite transformar un diseño gráfico en código RTL utilizando SystemVerilog.
-
-El flujo general es:
-
-<div align="center" style="
-  margin: 35px 0;
-  font-size: 1.1em;
-">
-
-<strong>Esquema lógico</strong>
-   →    <strong>ArcLab</strong>
-   →    <strong>SystemVerilog</strong>
-
-</div>
-
-## Crear el diseño
-
-Primero construye el circuito utilizando las herramientas de esquemáticos.
-
-<!-- IMAGEN: circuito antes de generar RTL -->
-
-## Generar RTL
-
-Una vez terminado el diseño, utiliza la herramienta de generación de código para obtener la descripción RTL.
-
-<!-- IMAGEN: botón Ver Código Generado -->
-
-## Revisar el código
-
-ArcLab generará una descripción SystemVerilog equivalente al circuito.
-
-Por ejemplo:
-
-```systemverilog
-module full_adder(
-    input  logic a,
-    input  logic b,
-    input  logic cin,
-    output logic sum,
-    output logic cout
-);
-
-    assign sum  = a ^ b ^ cin;
-    assign cout = (a & b) | (cin & (a ^ b));
-
-endmodule
-```
-
-<!-- IMAGEN: código SystemVerilog generado -->
-
-El código generado puede utilizarse posteriormente como punto de partida para la implementación del diseño en una FPGA u otra plataforma compatible con SystemVerilog.
-
----
-
-# 3. Del RTL al esquema lógico
-
-El flujo también puede realizarse en sentido contrario.
-
-ArcLab puede analizar una descripción RTL y construir una representación visual del circuito.
-
-<div align="center" style="
-  margin: 35px 0;
-  font-size: 1.1em;
-">
-
-<strong>SystemVerilog</strong>
-   →    <strong>Analizador RTL</strong>
-   →    <strong>Esquema lógico</strong>
-
-</div>
-
-## Introducir el RTL
-
-Comienza con un módulo SystemVerilog.
-
-Por ejemplo:
-
-```systemverilog
-module logic_example(
-    input  logic a,
-    input  logic b,
-    input  logic c,
-    output logic y
-);
-
-    assign y = (a & b) | c;
-
-endmodule
-```
-
-<!-- IMAGEN: editor SystemVerilog -->
-
-## Generar el esquema
-
-ArcLab analiza la estructura del módulo y genera una representación gráfica de la lógica.
-
-<!-- IMAGEN: botón de generación de esquema -->
-
-## Interpretar el resultado
-
-El esquema generado permite visualizar:
-
-* Entradas.
-* Salidas.
-* Operaciones lógicas.
-* Módulos.
-* Conexiones.
-* Jerarquía del diseño.
-
-<!-- IMAGEN: RTL convertido a esquema -->
-
----
-
-# 4. Máquinas de Estado Finito
-
-ArcLab permite diseñar máquinas de estado finito utilizando representaciones gráficas.
-
-Las FSM pueden utilizarse para modelar sistemas secuenciales como:
-
-* Controladores.
-* Detectores de secuencia.
-* Protocolos.
-* Sistemas de control.
-* Secuenciadores.
-
-## Conceptos fundamentales
-
-Una máquina de estados está compuesta principalmente por:
-
-**Estados → Transiciones → Entradas → Salidas**
-
-<!-- IMAGEN: FSM sencilla -->
-
-## Flujo de diseño
-
-Una máquina de estados puede construirse siguiendo este proceso:
-
-<div align="center" style="
-  margin: 35px 0;
-  line-height: 2;
-">
-
-<strong>Definir estados</strong> <br>
-↓ <br> <strong>Definir entradas y salidas</strong> <br>
-↓ <br> <strong>Definir transiciones</strong> <br>
-↓ <br> <strong>Analizar el comportamiento</strong> <br>
-↓ <br> <strong>Generar RTL</strong>
-
-</div>
-
----
-
-# 5. Máquinas de Moore
-
-En una máquina de Moore, las salidas dependen únicamente del estado actual.
-
-```text
-Estado actual → Salida
-```
-
-## Crear una máquina de Moore
-
-Comienza definiendo los estados necesarios para representar el comportamiento del sistema.
-
-<!-- IMAGEN: creación de estados Moore -->
-
-## Definir transiciones
-
-Las transiciones determinan cómo la máquina cambia de un estado a otro dependiendo de las entradas.
-
-<!-- IMAGEN: transiciones Moore -->
-
-## Definir las salidas
-
-Cada estado puede tener asociada una salida determinada.
-
-<!-- IMAGEN: salidas Moore -->
-
-## Ejemplo: detector de secuencia
-
-Como ejercicio podemos construir un detector de una secuencia binaria.
-
-<!-- IMAGEN: detector de secuencia Moore -->
-
-## Generación RTL
-
-Una vez terminado el diseño, ArcLab puede utilizar la información de la máquina de estados para generar su descripción RTL.
-
-<!-- IMAGEN: Moore a RTL -->
-
----
-
-# 6. Máquinas de Mealy
-
-En una máquina de Mealy, las salidas dependen del estado actual y de las entradas.
-
-```text
-Estado actual + Entrada → Salida
-```
-
-## Crear una máquina de Mealy
-
-Define inicialmente los estados necesarios para representar el comportamiento.
-
-<!-- IMAGEN: creación FSM Mealy -->
-
-## Definir las transiciones
-
-Cada transición puede asociarse con las condiciones de entrada y las salidas correspondientes.
-
-<!-- IMAGEN: transición Mealy -->
-
-## Ejemplo: detector de secuencia
-
-Construiremos un detector de secuencia utilizando una máquina de Mealy.
-
-<!-- IMAGEN: detector de secuencia Mealy -->
-
-## Moore vs Mealy
-
-| Característica    | Moore              | Mealy                       |
-| ----------------- | ------------------ | --------------------------- |
-| Salida depende de | Estado             | Estado + entrada            |
-| Cambio de salida  | Asociado al estado | Asociado a transición       |
-| Representación    | Estado → salida    | Transición → salida         |
-| Aplicación        | Control secuencial | Respuesta rápida a entradas |
-
----
-
-# 7. Diagramas de tiempo
-
-Los diagramas de tiempo permiten observar cómo evolucionan las señales digitales a través del tiempo.
-
-Son especialmente útiles para analizar circuitos secuenciales y máquinas de estado.
-
-## Conceptos básicos
-
-### Señales
-
-Representan los valores de las entradas, salidas y señales internas del circuito.
-
-### Ticks
-
-Representan los pasos temporales utilizados para analizar el comportamiento.
-
-### Flancos
-
-Permiten identificar cambios de estado en señales digitales.
-
-<!-- IMAGEN: diagrama de tiempo -->
-
-## Crear un diagrama
-
-Selecciona las señales que deseas analizar y agrega sus valores correspondientes.
-
-<!-- IMAGEN: creación de timing diagram -->
-
-## Analizar el comportamiento
-
-Utiliza el diagrama para observar:
-
-* Cambios de estado.
-* Respuestas a entradas.
-* Señales de reloj.
-* Secuencias de activación.
-* Errores de comportamiento.
-
-<!-- IMAGEN: análisis de señales -->
-
-## Ejemplo: contador
-
-Podemos utilizar un contador para observar cómo cambian sus salidas en cada ciclo de reloj.
-
-<!-- IMAGEN: contador timing -->
-
----
-
-# 8. Resolvedor de Álgebra Booleana
-
-ArcLab incorpora una herramienta para trabajar con expresiones de álgebra booleana y observar su simplificación paso a paso.
-
-## Ingresar una expresión
-
-Introduce la función lógica que deseas simplificar.
-
-<!-- IMAGEN: entrada algebra booleana -->
-
-## Operadores
-
-Dependiendo de la sintaxis disponible en ArcLab, pueden utilizarse operadores como:
-
-| Operación | Ejemplo |
-| --------- | ------- |
-| AND       | `A · B` |
-| OR        | `A + B` |
-| NOT       | `¬A`    |
-| XOR       | `A ⊕ B` |
-
-<!-- IMAGEN: operadores -->
-
-## Simplificación paso a paso
-
-El resolvedor muestra las transformaciones aplicadas a la expresión hasta obtener una forma simplificada.
-
-Por ejemplo:
-
-```text
-F = A·B + A·¬B
-```
-
-Aplicando factorización:
-
-```text
-F = A(B + ¬B)
-```
-
-Utilizando la ley del complemento:
-
-```text
-F = A
-```
-
-<!-- IMAGEN: simplificación paso a paso -->
-
-## Exportar a LaTeX
-
-Una vez obtenida la expresión final, puedes utilizar el resultado para incorporarlo directamente en documentación matemática o informes.
-
-<!-- IMAGEN: exportación LaTeX -->
-
----
-
-# 9. Ejercicio integrador
-
-Una vez que conozcas las herramientas principales de ArcLab, puedes combinarlas en un mismo proyecto.
-
-## Proyecto: controlador digital
-
-Como ejercicio final puedes construir un sistema que combine:
-
-* Esquema lógico.
-* Máquina de estados.
-* SystemVerilog.
-* Diagramas de tiempo.
-* Álgebra Booleana.
-
-### Paso 1 — Diseñar la lógica
-
-<!-- IMAGEN -->
-
-### Paso 2 — Diseñar la FSM
-
-<!-- IMAGEN -->
-
-### Paso 3 — Generar RTL
-
-<!-- IMAGEN -->
-
-### Paso 4 — Analizar las señales
-
-<!-- IMAGEN -->
-
-### Paso 5 — Simplificar la lógica
-
-<!-- IMAGEN -->
-
-### Resultado final
-
-El objetivo es obtener un diseño completo que pueda ser analizado desde diferentes representaciones dentro de ArcLab.
-
----
-
-<div align="center" style="
-  margin: 80px auto 40px auto;
-  padding: 45px 20px;
-  border-top: 1px solid #30343d;
-  border-bottom: 1px solid #30343d;
-">
-
-  <p style="
-    color: #00e5ff;
-    letter-spacing: 2px;
-    font-size: 0.85em;
-  ">
-    ARCLAB STUDIO
-  </p>
-
-  <h2 style="margin-bottom: 15px;">
-    Aprende. Diseña. Implementa.
-  </h2>
-
-  <p style="
-    max-width: 600px;
-    margin: 0 auto;
-    color: #b0bec5;
-    line-height: 1.7;
-  ">
-    Explora las herramientas de ArcLab y desarrolla tus propios
-    sistemas digitales desde el esquema hasta el RTL.
-  </p>
-
-</div>
+[Volver al índice](#indice)
