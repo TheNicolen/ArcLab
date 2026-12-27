@@ -76,7 +76,7 @@
 <div class="date-header">27 DE DICIEMBRE</div>
 <div class="date-divider"></div>
 
-<div class="steam-card" id="v1.4.2">
+<div class="steam-card" id="v1.4.3">
   <div class="steam-img-container">
     <div style="width:100%; height:100%; min-height:160px; background:linear-gradient(45deg, #0f2027, #203a43, #2c5364); display:flex; align-items:center; justify-content:center;">
       <span style="color:#00e5ff; font-size:50px;" aria-hidden="true">🔧</span>
