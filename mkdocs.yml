@@ -25,3 +25,7 @@ nav:
   - Tutoriales: tutoriales.md
   - Descargas: descargas.md
   - Patch Logs: changelog.md
+  - Documentación:
+    - Uso de ArcLab: uso.md
+    - Simulación e instrumentos: simulacion.md
+    - Arquitectura y dependencias: arquitectura.md
